@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -30,7 +31,7 @@ export function useOrdersAdmin(
     setFetchError(null);
 
     axios
-      .get(`${process.env.NEXT_PUBLIC_BACKEND_URL}/order`, {
+      .get(`${API_BASE_URL}/order`, {
         params: {
           page,
           limit,
@@ -110,7 +111,7 @@ export function useOrdersAdmin(
 
     try {
       await axios.patch(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/order/${orderId}`,
+        `${API_BASE_URL}/order/${orderId}`,
         { status: nextStatus },
         { headers: { Authorization: `Bearer ${token}` } }
       );

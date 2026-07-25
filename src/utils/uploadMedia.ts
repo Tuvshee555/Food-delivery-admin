@@ -1,4 +1,5 @@
 // src/utils/uploadMedia.ts
+import { API_BASE_URL } from "@/lib/api";
 import axios, { type AxiosProgressEvent } from "axios";
 
 export type UploadProgressCallback = (percentage: number) => void;
@@ -17,7 +18,7 @@ export async function uploadMedia(
 
   try {
     const res = await axios.post(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL}/upload/media`,
+      `${API_BASE_URL}/upload/media`,
       formData,
       {
         headers: {

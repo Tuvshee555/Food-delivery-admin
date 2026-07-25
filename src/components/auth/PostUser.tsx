@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import { User } from "@/type/type";
 import axios, { AxiosError } from "axios";
 import { useRouter } from "next/navigation";
@@ -33,7 +34,7 @@ export const PostUser = () => {
 
     try {
       const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user`,
+        `${API_BASE_URL}/user`,
         user
       );
       // console.log("Created admin", response.data);

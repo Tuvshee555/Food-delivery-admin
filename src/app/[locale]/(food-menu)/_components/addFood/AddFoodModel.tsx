@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
@@ -130,7 +131,7 @@ export const AddFoodModel: React.FC<FoodModelProps> = ({
       if (oldPrice) payload.oldPrice = Number(oldPrice);
 
       await axios.post(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/food`,
+        `${API_BASE_URL}/food`,
         payload,
         { headers: { Authorization: `Bearer ${token}` } }
       );

@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import { useEffect, useMemo, useState } from "react";
 import { useI18n } from "@/components/i18n/ClientI18nProvider";
 import { DashboardHeader } from "./components/DashboardHeader";
@@ -48,7 +49,7 @@ export default function RevenueDashboard() {
         return;
       }
 
-      const url = new URL(`${process.env.NEXT_PUBLIC_BACKEND_URL}/order`);
+      const url = new URL(`${API_BASE_URL}/order`);
       url.searchParams.set("mode", "revenue");
 
       const res = await fetch(url.toString(), {

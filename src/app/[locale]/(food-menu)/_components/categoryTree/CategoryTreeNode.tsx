@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import axios from "axios";
 import { ChevronRight, ChevronDown, Pencil, Trash2 } from "lucide-react";
 import { useState } from "react";
@@ -54,7 +55,7 @@ export const CategoryTreeNode: React.FC<Props> = ({
 
     try {
       await axios.put(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/category`,
+        `${API_BASE_URL}/category`,
         { id: node.id, categoryName: newName.trim() },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -80,7 +81,7 @@ export const CategoryTreeNode: React.FC<Props> = ({
     }
 
     try {
-      await axios.delete(`${process.env.NEXT_PUBLIC_BACKEND_URL}/category`, {
+      await axios.delete(`${API_BASE_URL}/category`, {
         data: { id: node.id },
         headers: { Authorization: `Bearer ${token}` },
       });

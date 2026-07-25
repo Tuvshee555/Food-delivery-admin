@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { CategoryType, SelectCategoryProps } from "@/type/type";
@@ -26,7 +27,7 @@ export const SelectCategory: React.FC<SelectCategoryProps> = ({
   const getCategories = async () => {
     try {
       const { data } = await axios.get<CategoryType[]>(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/category`
+        `${API_BASE_URL}/category`
       );
       setCategories(data);
     } catch {

@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import axios from "axios";
 
@@ -29,7 +30,7 @@ export const FoodMenu = () => {
     try {
       setLoadingCats(true);
       const res = await axios.get(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/category/tree`,
+        `${API_BASE_URL}/category/tree`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
       const data: CategoryNode[] = res.data || [];
@@ -49,7 +50,7 @@ export const FoodMenu = () => {
     try {
       setLoadingFoods(true);
       const res = await axios.get(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/food`,
+        `${API_BASE_URL}/food`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
       setFoods(res.data || []);

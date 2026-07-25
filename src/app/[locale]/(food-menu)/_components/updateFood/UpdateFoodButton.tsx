@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
@@ -97,7 +98,7 @@ export default function UpdateFoodButton({ food, refreshFood }: FoodCardPropsTyp
         : updatedFood.video;
 
       await axios.put(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/food/${food.id}`,
+        `${API_BASE_URL}/food/${food.id}`,
         {
           ...updatedFood,
           image,
@@ -123,7 +124,7 @@ export default function UpdateFoodButton({ food, refreshFood }: FoodCardPropsTyp
     try {
       setLoading(true);
       await axios.delete(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/food/${food.id}`,
+        `${API_BASE_URL}/food/${food.id}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
       toast.success(t("deleted"));

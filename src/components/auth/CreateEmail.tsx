@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { GoogleLogin, CredentialResponse } from "@react-oauth/google";
@@ -50,7 +51,7 @@ export const CreateEmail = ({ nextStep, user, setUser }: UserType) => {
 
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/auth/google`,
+        `${API_BASE_URL}/user/auth/google`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -93,7 +94,7 @@ export const CreateEmail = ({ nextStep, user, setUser }: UserType) => {
 
         try {
           const res = await fetch(
-            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/auth/facebook`,
+            `${API_BASE_URL}/user/auth/facebook`,
             {
               method: "POST",
               headers: { "Content-Type": "application/json" },

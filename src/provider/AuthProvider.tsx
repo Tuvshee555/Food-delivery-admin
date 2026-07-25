@@ -63,8 +63,10 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const setAuthToken = (newToken: string | null) => {
     if (newToken) {
       localStorage.setItem("token", newToken);
-      // Write a non-httpOnly cookie so Next.js middleware can read it for
-      // server-side route protection (localStorage is not accessible in middleware)
+      // Mirror the token into a cookie so it's available outside React if a
+      // server-side guard is added later. NOTE: route protection today is
+      // client-side (this provider) only; the real authorization boundary is
+      // the backend, which enforces requireAdmin on every admin endpoint.
       document.cookie = `token=${newToken}; path=/; SameSite=Strict`;
       setToken(newToken);
       reEvaluateToken(newToken);

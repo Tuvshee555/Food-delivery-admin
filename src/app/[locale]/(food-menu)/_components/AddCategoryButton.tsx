@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import { useState } from "react";
 import axios from "axios";
 import { Plus } from "lucide-react";
@@ -47,7 +48,7 @@ export const AddCategoryButton: React.FC<Props> = ({
     try {
       setLoading(true);
       await axios.post(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/category`,
+        `${API_BASE_URL}/category`,
         { categoryName: categoryName.trim(), parentId },
         { headers: { Authorization: `Bearer ${token}` } }
       );

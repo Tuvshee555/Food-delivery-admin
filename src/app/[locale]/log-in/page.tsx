@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CredentialResponse } from "@react-oauth/google";
@@ -44,7 +45,7 @@ export default function LogIn() {
     try {
       setLoading(true);
       const res = await axios.post(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/login`,
+        `${API_BASE_URL}/user/login`,
         user
       );
 
@@ -79,7 +80,7 @@ export default function LogIn() {
 
     try {
       const r = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/auth/google`,
+        `${API_BASE_URL}/user/auth/google`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -114,7 +115,7 @@ export default function LogIn() {
           return;
         }
 
-        fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/auth/facebook`, {
+        fetch(`${API_BASE_URL}/user/auth/facebook`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({

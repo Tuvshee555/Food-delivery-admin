@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
+import { API_BASE_URL } from "@/lib/api";
 import { useState, useEffect } from "react";
 import Image from "next/image";
 
@@ -20,7 +21,7 @@ export default function QPayPage() {
 
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/qpay/create`,
+        `${API_BASE_URL}/qpay/create`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -49,7 +50,7 @@ export default function QPayPage() {
     const interval = setInterval(async () => {
       try {
         const res = await fetch(
-          `${process.env.NEXT_PUBLIC_BACKEND_URL}/qpay/check`,
+          `${API_BASE_URL}/qpay/check`,
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
